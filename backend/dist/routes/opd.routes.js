@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const opd_controller_1 = require("../controllers/opd.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/queue', opd_controller_1.OpdController.getLiveQueue);
+router.post('/tokens', opd_controller_1.OpdController.issueToken);
+router.patch('/queue/:id/status', opd_controller_1.OpdController.updateStatus);
+exports.default = router;

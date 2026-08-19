@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const ward_controller_1 = require("../controllers/ward.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/hierarchy', ward_controller_1.WardController.getHierarchy);
+router.get('/beds/available', ward_controller_1.WardController.getAvailableBeds);
+router.patch('/beds/:bedId/status', ward_controller_1.WardController.updateBedStatus);
+exports.default = router;

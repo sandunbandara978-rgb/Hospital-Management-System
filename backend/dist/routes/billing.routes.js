@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const billing_controller_1 = require("../controllers/billing.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/services', billing_controller_1.BillingController.getServices);
+router.get('/invoices', billing_controller_1.BillingController.getInvoices);
+router.get('/invoices/:id', billing_controller_1.BillingController.getById);
+router.post('/invoices', billing_controller_1.BillingController.createInvoice);
+router.post('/payments', billing_controller_1.BillingController.recordPayment);
+exports.default = router;

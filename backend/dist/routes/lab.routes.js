@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const lab_controller_1 = require("../controllers/lab.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/categories', lab_controller_1.LabController.getCategories);
+router.get('/test-types', lab_controller_1.LabController.getTestTypes);
+router.get('/requests', lab_controller_1.LabController.getRequests);
+router.post('/requests', lab_controller_1.LabController.createRequest);
+router.post('/results', lab_controller_1.LabController.submitResult);
+exports.default = router;

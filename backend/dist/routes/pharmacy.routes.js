@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const pharmacy_controller_1 = require("../controllers/pharmacy.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/medicines', pharmacy_controller_1.PharmacyController.getMedicines);
+router.get('/prescriptions', pharmacy_controller_1.PharmacyController.getPrescriptions);
+router.get('/alerts', pharmacy_controller_1.PharmacyController.getAlerts);
+router.post('/prescriptions/:prescriptionId/dispense', pharmacy_controller_1.PharmacyController.dispense);
+exports.default = router;
