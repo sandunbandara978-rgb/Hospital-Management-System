@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const consultation_controller_1 = require("../controllers/consultation.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const rbac_middleware_1 = require("../middleware/rbac.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/patient/:patientId', consultation_controller_1.ConsultationController.getByPatient);
+router.get('/:id', consultation_controller_1.ConsultationController.getById);
+router.post('/', (0, rbac_middleware_1.authorize)('SUPER_ADMIN', 'HOSPITAL_ADMIN', 'DOCTOR'), consultation_controller_1.ConsultationController.create);
+exports.default = router;

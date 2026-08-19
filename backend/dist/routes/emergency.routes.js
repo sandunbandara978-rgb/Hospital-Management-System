@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const emergency_controller_1 = require("../controllers/emergency.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get('/', emergency_controller_1.EmergencyController.getAll);
+router.post('/', emergency_controller_1.EmergencyController.create);
+router.patch('/:id/status', emergency_controller_1.EmergencyController.updateStatus);
+exports.default = router;
